@@ -5,35 +5,132 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>常见问题 · MaaPVZ</title>
     <meta name="description" content="排查连接和启动、选卡失败、无尽关卡错位及对局中断，查看日志导出方法。">
-    <link rel="icon" href="../index_iamges/PVZAA.png">
+    <link rel="icon" type="image/png" href="../index_iamges/PVZAA.png">
+    <link rel="apple-touch-icon" href="../index_iamges/PVZAA.png">
+    <meta name="theme-color" content="#155d3f">
     <link rel="stylesheet" href="../docs.css">
+    <link rel="stylesheet" href="../motion.css">
+    <link rel="stylesheet" href="devices.css">
     <script defer src="../docs.js"></script>
+    <script defer src="devices.js"></script>
+    <script defer blocking="render" src="../navigation.js"></script>
 </head>
 <body id="top" data-page="常见问题/常见问题.html">
     <a class="skip" href="#main">跳到正文</a>
     <header class="bar">
         <div class="wrap bar-inner">
-            <a href="../index.html" class="logo">MaaPVZ<span>用户文档</span></a>
-            <nav class="global" aria-label="网站导航"><a href="../index.html">用户手册</a><a href="../无尽/作业集使用教程.html">无尽挑战</a><a href="../常见问题/常见问题.html" aria-current="page">常见问题</a><a href="../开发文档.html">开发文档</a></nav>
+            <a href="../index.html" class="logo"><img src="../index_iamges/PVZAA.png" width="40" height="40" alt="">MaaPVZ<span>用户文档</span></a>
+            <nav class="global" aria-label="网站导航"><a href="../index.html">用户手册</a><a href="../功能教学.html">功能教学</a><a href="../无尽/作业集使用教程.html">无尽挑战</a><a href="../常见问题/常见问题.html" aria-current="page">常见问题</a><a href="../开发文档.html">开发文档</a></nav>
             <div class="tools">
-                <button class="find" aria-label="搜索手册"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索手册</span><kbd>Ctrl K</kbd></button>
-                <a class="github" href="https://github.com/Maa-Assistant-PVZ-The-best/MAAPVZ"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.06c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.09-.71.38-1.2.7-1.47-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.2 1.13-2.97-.11-.28-.49-1.4.11-2.93 0 0 .93-.3 3.03 1.13a10.55 10.55 0 0 1 5.5 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.53.22 2.65.11 2.93.7.77 1.13 1.76 1.13 2.97 0 4.23-2.58 5.16-5.03 5.44.4.34.75 1 .75 2.03v3.02c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+                <button class="find" aria-label="搜索文档"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索功能或问题</span><kbd>Ctrl K</kbd></button>
+                <a class="github" aria-label="GitHub 项目" href="https://github.com/Maa-Assistant-PVZ-The-best/MAAPVZ"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.06c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.09-.71.38-1.2.7-1.47-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.2 1.13-2.97-.11-.28-.49-1.4.11-2.93 0 0 .93-.3 3.03 1.13a10.55 10.55 0 0 1 5.5 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.53.22 2.65.11 2.93.7.77 1.13 1.76 1.13 2.97 0 4.23-2.58 5.16-5.03 5.44.4.34.75 1 .75 2.03v3.02c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg><span>GitHub</span></a>
                 <button class="menu" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>目录</span></button>
             </div>
         </div>
     </header>
     <div class="wrap layout">
         <aside id="toc" class="toc">
-            <nav class="mobile-links" aria-label="主要页面"><a href="../index.html">用户手册</a><a href="../无尽/作业集使用教程.html">无尽挑战</a><a href="../常见问题/常见问题.html" aria-current="page">常见问题</a><a href="../开发文档.html">开发文档</a><a href="https://github.com/Maa-Assistant-PVZ-The-best/MAAPVZ">GitHub ↗</a></nav>
-            <div class="toc-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>本页目录</div>
-            <nav class="chapters" aria-label="本页目录"><a href="#连接与启动">连接与启动</a><a href="#无尽排查">无尽挑战与作业集</a><a href="#双人对决">双人对决与画面识别</a><a href="#最后手段">导出日志与反馈</a></nav>
+            <nav class="mobile-links" aria-label="主要页面"><a href="../index.html">用户手册</a><a href="../功能教学.html">功能教学</a><a href="../无尽/作业集使用教程.html">无尽挑战</a><a href="../常见问题/常见问题.html" aria-current="page">常见问题</a><a href="../开发文档.html">开发文档</a><a href="https://github.com/Maa-Assistant-PVZ-The-best/MAAPVZ">GitHub ↗</a></nav>
+            <div class="toc-head">本页目录</div>
+            <nav class="chapters" aria-label="本页目录"><a href="#设备排查">按设备排查</a><a href="#通用问题">通用问题</a><a href="#连接与启动">连接与启动</a><a href="#无尽排查">无尽挑战与作业集</a><a href="#双人对决">双人对决与画面识别</a><a href="#最后手段">导出日志与反馈</a></nav>
             <nav class="related" aria-label="更多指南"><div class="toc-head">更多指南</div><a href="../index.html">用户手册</a><a href="../无尽/作业集使用教程.html">使用作业集</a><a href="../无尽/作业集.html">编辑作业集</a><a href="../无尽/卡面收集教程.html">卡面收集</a></nav>
         </aside>
         <main id="main">
             <div class="crumb"><a href="../index.html">用户手册</a><span>/</span>常见问题</div>
             <article class="rp-doc">
             <h1 id="常见问题">常见问题</h1>
-            <p class="intro">先看日志里最后成功的一步，再按当时的游戏画面查找原因。反馈前请保留日志。</p>
+            <p class="intro">选择设备后，相关解答会排在前面。也可以直接查看<a href="#通用问题">通用问题</a>或<a href="#最后手段">导出日志</a>。</p>
+            <section class="device-help" aria-labelledby="设备排查">
+                <div class="device-bar" hidden>
+                    <div class="device-steps"></div>
+                    <button type="button" class="device-all">查看全部设备问题</button>
+                </div>
+                <h2 id="设备排查" data-toc="按设备排查" tabindex="-1"><span>按设备排查</span></h2>
+                <div class="device-options" role="group" aria-labelledby="设备排查" hidden></div>
+                <div class="device-library">
+                    <details id="MuMu端口" data-key="win-mumu" data-for="Windows · MuMu 模拟器">
+                        <summary>MuMu 已经启动，怎么找到正确的 ADB 端口？</summary>
+                        <p>使用 MuMu 12 时，打开目标窗口右上角的「问题诊断」，查看 ADB 调试端口。多开时，可在多开器里点 ADB 图标，对照正在运行的实例。回到 MaaPVZ 选择同一实例，重新连接。</p>
+                        <p><a href="https://www.cnblogs.com/wutou/p/18165437" target="_blank" rel="noopener noreferrer">查看 MuMu 12 端口示例 ↗</a></p>
+                    </details>
+                    <details id="Mac端口" data-key="mac-mumu" data-for="macOS · MuMu 模拟器">
+                        <summary>Mac 上在哪里查看 MuMu 的设备端口？</summary>
+                        <p>启动要使用的安卓设备，切到对应的 MuMu 窗口。在 Mac 菜单栏打开「工具」，查看「打开 ADB」旁的端口号。用这个端口核对 MaaPVZ 当前连接的设备。</p>
+                        <p><a href="https://www.mumuplayer.com/help/mac/connect-adb.html" target="_blank" rel="noopener noreferrer">MuMu 的 Mac 版连接说明 ↗</a></p>
+                    </details>
+                    <details id="雷电多开" data-key="ld" data-for="Windows、macOS · 雷电模拟器">
+                        <summary>开了多个雷电模拟器，怎么确认连接的是哪一个？</summary>
+                        <p>打开雷电多开器，找到装有目标游戏的实例。先只启动这个实例，确认已开启本机 ADB 连接，再回 MaaPVZ 选择设备。多开时对照实例编号和设备号，核对账号后再运行。</p>
+                        <p>雷电 9 的 Windows 版可参考<a href="https://help.ldmnq.com/docs/LD9adbserver" target="_blank" rel="noopener noreferrer">官方设备号对照说明 ↗</a>。其他版本以实际显示的设备为准。</p>
+                    </details>
+                    <details id="模拟器找不到" data-key="connect" data-for="Windows、macOS · 所有模拟器">
+                        <summary>模拟器里能玩游戏，MaaPVZ 却找不到设备？</summary>
+                        <p>等模拟器进入安卓桌面，确认模拟器的 ADB 连接已开启。在 MaaPVZ 重新选择设备，确认实例和端口相符。连接成功后，先单独运行「开始登录」。</p>
+                        <p><a href="../index.html#桌面端">查看电脑与模拟器设置</a></p>
+                    </details>
+                    <details id="模拟器点偏" data-key="screen" data-for="Windows、macOS · 所有模拟器">
+                        <summary>能连上模拟器，但总是点偏怎么办？</summary>
+                        <p>将模拟器设为平板横屏，分辨率选 1280 × 720 或 1920 × 1080，锁定旋转。把悬浮球、录制工具移到画面边缘，再重新运行刚才点偏的步骤。</p>
+                        <p><a href="#悬浮窗遮挡">查看悬浮窗遮挡示例</a></p>
+                    </details>
+                    <details id="小米后台" data-key="mi" data-for="安卓 · 小米 / Redmi">
+                        <summary>小米或 Redmi 切到后台后，任务没反应了？</summary>
+                        <p>先确认使用的是后台模式。以小米 15 为例，在「设置 → 电池」里找到 MaaPVZ，检查省电策略。若有「无限制」，可临时选择后重试。若无改善，恢复原设置，检查本机服务是否断开。</p>
+                        <p><a href="https://www.mi.com/sg/support/faq/details/KA-538010/" target="_blank" rel="noopener noreferrer">小米后台限制说明 ↗</a></p>
+                    </details>
+                    <details id="vivo后台" data-key="vivo" data-for="安卓 · vivo / iQOO">
+                        <summary>vivo 或 iQOO 后台运行一段时间就中断？</summary>
+                        <p>使用后台模式时，打开「设置 → 电池 → 后台耗电管理」，找到 MaaPVZ。若有「允许后台高耗电」，可临时开启并重试。这个选项可能增加耗电，排查后按需恢复。</p>
+                        <p><a href="https://kefu.vivo.com.cn/robot/imgmsgData/4ec81ca5ab19401687347b14173c9608/index_1.html?t=1" target="_blank" rel="noopener noreferrer">vivo 后台耗电管理说明 ↗</a></p>
+                    </details>
+                    <details id="OPPO后台" data-key="oppo" data-for="安卓 · OPPO">
+                        <summary>OPPO 上如何检查后台活动权限？</summary>
+                        <p>在设置中找到 MaaPVZ 的应用信息，打开耗电管理，检查是否允许后台活动。部分 ColorOS 版本也能在「电池」里找到应用耗电管理。调整后，用后台模式再试一次。</p>
+                        <p><a href="https://support.oppo.com/en/answer/?aid=2167255" target="_blank" rel="noopener noreferrer">OPPO 电池设置说明 ↗</a></p>
+                    </details>
+                    <details id="华为后台" data-key="huawei" data-for="安卓 · 华为">
+                        <summary>华为手机切回 MaaPVZ 时，任务已经停了？</summary>
+                        <p>如果手机能运行安卓客户端，在设置中搜索「应用启动管理」，找到 MaaPVZ，检查是否允许后台运行。需要手动调整时，只改 MaaPVZ 这一项，再试一次后台模式。</p>
+                        <p><a href="https://consumer.huawei.com/cn/support/content/zh-cn00428704/" target="_blank" rel="noopener noreferrer">华为后台运行说明 ↗</a></p>
+                    </details>
+                    <details id="荣耀后台" data-key="honor" data-for="安卓 · 荣耀">
+                        <summary>荣耀手机切回 MaaPVZ 时，应用重新启动了？</summary>
+                        <p>在系统设置里搜索「应用启动管理」，找到 MaaPVZ。若自动管理限制了后台运行，可改为手动管理，勾选「允许后台活动」，再用后台模式试跑。</p>
+                        <p><a href="https://www.honor.com/cn/support/content/zh-cn00406916/" target="_blank" rel="noopener noreferrer">荣耀后台重启说明 ↗</a></p>
+                    </details>
+                    <details id="安卓服务" data-key="service" data-for="安卓 · 所有品牌">
+                        <summary>看得到任务列表，为什么点开始没有反应？</summary>
+                        <p>查看客户端的服务连接状态。使用 Shizuku 时，先确认服务正在运行，且 MaaPVZ 已获授权。使用已有的 Root 环境时，检查对应授权。等客户端显示已连接，再试「开始登录」。</p>
+                        <p><a href="../index.html#安卓端">查看安卓安装与授权步骤</a></p>
+                    </details>
+                    <details id="安卓运行模式" data-key="background" data-for="安卓 · 所有品牌">
+                        <summary>切换应用后任务停止，前台和后台模式怎么选？</summary>
+                        <p>前台模式直接操作当前屏幕，请让游戏保持在前台。需要切换应用时，选择后台模式，先用 720P 虚拟屏试跑。仍然中断时，检查手机是否限制 MaaPVZ 在后台运行。</p>
+                    </details>
+                    <details id="安卓渠道" data-key="channel" data-for="安卓 · 所有品牌">
+                        <summary>手机品牌和游戏渠道服要选一样的吗？</summary>
+                        <p>按实际安装的游戏版本选择渠道服。例如，小米手机上安装的是官服，就选官服。先核对登录页标识和存档，再开始任务。手机端请关闭「关闭广告」和「关闭悬浮窗」。</p>
+                        <p><a href="#资源预设配置">打开了错误的游戏或存档怎么办？</a></p>
+                    </details>
+                    <details id="iOS适配" data-key="ios" data-for="iOS">
+                        <summary>iOS 暂未适配</summary>
+                        <p>MaaPVZ 暂未适配 iOS。可以改用<a href="../index.html#安卓端">安卓手机</a>或<a href="../index.html#桌面端">电脑与模拟器</a>。下方的通用问题仍可直接查看。</p>
+                    </details>
+                </div>
+            </section>
+            <h2 id="通用问题">通用问题</h2>
+            <p>先看日志里最后成功的一步，再按当时的游戏画面查找原因。反馈前请保留日志。</p>
+            <nav class="issues" aria-label="按现象查找问题">
+                <a href="#设备连接"><span>找不到设备</span></a>
+                <a href="#资源预设配置"><span>打开了错误的存档</span></a>
+                <a href="#编辑器打不开"><span>编辑器打不开</span></a>
+                <a href="#作业集未生效"><span>作业集没有生效</span></a>
+                <a href="#选卡失败"><span>选不到植物</span></a>
+                <a href="#关卡错位"><span>关卡进度不对</span></a>
+                <a href="#悬浮窗遮挡"><span>悬浮窗挡住画面</span></a>
+                <a href="#后台保活"><span>对局反复重启</span></a>
+                <a href="#最后手段"><span>导出日志与反馈</span></a>
+            </nav>
             <h2 id="连接与启动">连接与启动</h2>
             <h3 id="设备连接">找不到设备，或点开始没有反应</h3>
             <ul>
@@ -93,12 +190,12 @@
             </article>
             <footer>
                 <div class="pager"><a href="#top">↑ 回到顶部</a><a href="../index.html">用户手册 →</a></div>
-                <div class="foot-info"><span>更新于 2026 年 12 月 12 日</span><a href="https://github.com/Maa-Assistant-PVZ-The-best/MAAPVZ/issues">反馈问题 ↗</a></div>
+                <div class="foot-info"><span>更新于 2026 年 12 月 26 日</span><a href="https://github.com/Maa-Assistant-PVZ-The-best/MAAPVZ/issues">反馈问题 ↗</a></div>
             </footer>
         </main>
     </div>
-    <dialog class="search" aria-label="搜索手册">
-        <div class="search-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="输入关键字" placeholder="搜索任务、设置或常见问题" autocomplete="off"><button>关闭</button></div>
+    <dialog class="search" aria-label="搜索文档">
+        <div class="search-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="输入关键字" placeholder="搜索功能、设置或问题" autocomplete="off"><button>关闭</button></div>
         <div class="results" aria-live="polite"></div>
     </dialog>
     <dialog class="preview" aria-label="查看大图">

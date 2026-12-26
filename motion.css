@@ -1,0 +1,274 @@
+@keyframes fade-shade {
+    from { opacity:0; }
+    to { opacity:1; }
+}
+@keyframes hide-shade {
+    to { opacity:0; }
+}
+@keyframes menu-in {
+    from { clip-path:inset(0 0 100% 72% round 0 0 0 44px); }
+    53% { clip-path:inset(0 0 70% 0 round 0 0 0 12px); }
+    to { clip-path:inset(0); }
+}
+@keyframes unfold {
+    from { opacity:0; transform:translateY(-9px); clip-path:inset(0 0 100%); }
+    to { opacity:1; transform:none; clip-path:inset(0); }
+}
+@keyframes next-step {
+    from { opacity:0; transform:translateX(var(--offset)); }
+}
+@keyframes step-in {
+    0% { transform:scale(.24); }
+    60% { transform:scale(1.14); }
+}
+@keyframes check {
+    from { stroke-dashoffset:24; }
+    to { stroke-dashoffset:0; }
+}
+@keyframes ring {
+    from { box-shadow:0 0 0 0 #4ac77f99; }
+    to { box-shadow:0 0 0 11px #4ac77f00; }
+}
+@keyframes nudge {
+    35% { transform:translateY(-5px) rotate(-6deg); }
+    70% { transform:translateY(-2px) rotate(3deg); }
+}
+@keyframes lettering {
+    from { opacity:0; filter:blur(5px); transform:translateY(12px) scale(.96); }
+}
+@keyframes dock-in {
+    from { opacity:0; transform:translateY(16px); }
+}
+/* Movement between a link and its destination, isolated from the document flow. */
+.reading-motion {
+    position:fixed; inset:0; pointer-events:none; z-index:4; overflow:clip;
+    user-select:none; contain:strict; view-transition-name:reading-motion;
+}
+.reading-motion svg { position:absolute; inset:0; width:100%; height:100%; stroke:none; }
+.reading-motion path {
+    stroke:#52b97e; stroke-width:2; stroke-dasharray:.32 1.25;
+    stroke-linecap:round; opacity:0;
+}
+.moving-word {
+    position:absolute; left:0; top:0; line-height:1.4; font-weight:700; color:#105c39;
+    white-space:nowrap; transform-origin:0 0; opacity:0; isolation:isolate;
+}
+.moving-word:before,.link-label:before {
+    position:absolute; z-index:-1; inset:-.19em -.55em;
+    background:#dcf5e5; border-radius:.45em; transform-origin:left center;
+    pointer-events:none;
+}
+.moving-word:before {
+    content:""; box-shadow:0 4px 18px #144b3510;
+}
+.moving-word.brand-word { font-family:var(--display); letter-spacing:-.04em; }
+.brand-word:before,.logo .link-label:before { inset:-.04em -.25em; }
+.moving-word.from-option:before { animation:pick-up .12s var(--ease) backwards; }
+@keyframes pick-up {
+    from { opacity:var(--mark-opacity); transform:var(--mark-transform); background-color:var(--mark-color); }
+    to { opacity:1; transform:scaleX(1); }
+}
+.reading-rule { position:absolute; height:3px; border-radius:2px; opacity:0; background:#39ac6a; }
+@keyframes let-go {
+    from { opacity:1; transform:translateY(0); }
+    to { opacity:0; transform:translateY(-8px); }
+}
+@keyframes replace-links {
+    from { opacity:0; transform:translateX(-5px); }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+    html:not(.navigated) :is(.manual-head h1,.rp-doc > h1) { animation:lettering .46s var(--ease) backwards; }
+    html:not(.navigated) :is(.manual-head .actions,.shortcuts a) { animation:dock-in .4s .06s var(--ease) backwards; }
+    .shortcuts a:nth-child(2) { animation-delay:.12s; }
+    .shortcuts a:nth-child(3) { animation-delay:.18s; }
+    dialog[open]::backdrop { animation:fade-shade .28s ease-out; }
+    dialog.leaving::backdrop { animation:hide-shade .2s ease-in forwards; }
+    .preview[open] .preview-tools { animation:dock-in .25s .09s var(--ease) backwards; }
+    .preview.leaving .preview-tools { animation:hide-shade .1s ease forwards; }
+    .toc.open { animation:menu-in .38s var(--ease); }
+    .toc.open .mobile-links a,.search[open] .search-quick a,.search-directory > section {
+        animation:dock-in .3s .09s var(--ease) backwards;
+    }
+    .toc.open .mobile-links a:nth-child(n+4),.search[open] .search-directory > section:nth-child(2) { animation-delay:.13s; }
+    .search[open] .search-directory > section:nth-child(3) { animation-delay:.17s; }
+    @supports selector(details::details-content) and (interpolate-size:allow-keywords) {
+        details { interpolate-size:allow-keywords; }
+        details::details-content {
+            block-size:0; overflow:clip;
+            transition:block-size .34s var(--ease),content-visibility .34s allow-discrete;
+        }
+        details[open]::details-content { block-size:auto; }
+    }
+    @supports not (interpolate-size:allow-keywords) {
+        details[open] > :not(summary) { animation:unfold .31s var(--ease); }
+    }
+    .toc [aria-current=location] svg,.platform-links [aria-current] svg { animation:nudge .44s var(--ease); }
+    :is(.pager,.dev-links) a:active,.bar button:active { scale:.975; }
+    .platform-links:before { transition:left .29s var(--ease),right .29s .065s var(--ease); }
+    .phone .platform-links:before { transition-delay:.065s,0s; }
+    .platform-links a { transition:color .24s; }
+    .meter:before { transition:transform .45s var(--ease); }
+    .switching .steps li { --delay:0s; animation:next-step .4s var(--delay) var(--ease) backwards; }
+    .switching .steps li:nth-child(2) { --delay:.07s; }
+    .switching .steps li:nth-child(3) { --delay:.14s; }
+    .switching .step-badge { animation:step-in .4s var(--delay) var(--ease) backwards; }
+    .switching li:not(:last-child):after { transform-origin:top; animation:unfold .43s var(--delay) var(--ease) backwards; }
+    .step-check[aria-pressed="true"] .step-badge { animation:ring .48s ease-out; }
+    .step-check[aria-pressed="true"] path { stroke-dasharray:24; animation:check .3s ease-out; }
+    /* The heading and visible paragraphs animate inside the live incoming page.
+       Only the previous page fades. The nav never leaves its reading position. */
+    @view-transition { navigation:auto; }
+    .bar { view-transition-name:masthead; }
+    .global a[aria-current]:after { view-transition-name:active-page; }
+    @media (min-width:921px) {
+        .toc { view-transition-name:contents; }
+    }
+    ::view-transition { pointer-events:none; }
+    ::view-transition-group(*) { animation-duration:.28s; animation-timing-function:var(--ease); }
+    ::view-transition-group(contents) { z-index:1; }
+    ::view-transition-group(reading-motion) { z-index:2; }
+    ::view-transition-group(masthead) { z-index:3; }
+    ::view-transition-group(active-page) { z-index:4; animation-duration:.39s; }
+    .reading-motion.from-bar { z-index:6; }
+    html:has(.reading-motion.from-bar)::view-transition-group(reading-motion) { z-index:5; }
+    ::view-transition-old(root) { animation:let-go .17s ease-in both; mix-blend-mode:normal; z-index:1; }
+    ::view-transition-new(root),::view-transition-new(reading-motion),::view-transition-new(masthead) {
+        animation:none; mix-blend-mode:normal;
+    }
+    .picking .link-label { view-transition-name:option-origin; }
+    ::view-transition-old(option-origin),::view-transition-old(masthead),::view-transition-old(reading-motion) {
+        animation:none; opacity:0;
+    }
+    ::view-transition-old(contents) { animation:let-go .14s ease-out both; }
+    ::view-transition-new(contents) { animation:replace-links .26s .06s var(--ease) backwards; }
+    .within-page::view-transition-old(contents) { animation:none; opacity:0; }
+    .within-page::view-transition-new(contents) { animation:none; }
+    :is(.guide-links,.issues,.dev-links,.shortcuts) a:active {
+        background-color:#d7f2df; color:#125937;
+    }
+}
+/* The label and its backing are the start of the travelling title. Keep
+   the actual link still so moving along a row never changes the hit area. */
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .chapters a { transition:background-color .16s,color .16s; }
+    .level2 svg,.level2[data-number]:before {
+        transition:scale .22s var(--ease),color .16s;
+    }
+    .level2:is(:hover,:focus-visible) svg,.level2[data-number]:is(:hover,:focus-visible):before {
+        color:var(--green); scale:1.12;
+    }
+    .level3 { position:relative; }
+    .level3:before {
+        content:""; position:absolute; left:6px; top:calc(50% - 1px); width:9px; height:2px;
+        background:var(--signal); border-radius:2px; transform-origin:left; transform:scaleX(0);
+        transition:transform .2s var(--ease);
+    }
+    .level3:is(:hover,:focus-visible):before { transform:scaleX(1); }
+    :is(.guide-links,.issues,.shortcuts) a {
+        --shift:5px;
+        transition:background-color .16s ease-out;
+    }
+    .link-label {
+        display:block; position:relative; width:fit-content; isolation:isolate;
+        transition:transform .16s var(--ease),color .16s;
+    }
+    .link-label:before {
+        content:""; opacity:0; transform:scaleX(.08);
+        transition:transform .17s var(--ease),opacity .13s;
+    }
+    :is(.guide-links,.issues) .link-label:before { inset-block:.035em; }
+    .guide-links a > span,.shortcuts small { transition:transform .16s var(--ease),color .16s; }
+    :is(.guide-links,.issues) a:is(:hover,:focus-visible) { background-color:#f5fbf7; }
+    a:is(:hover,:focus-visible) .link-label {
+        color:var(--label-ink,#105c39); transform:translate(var(--shift,0px),var(--rise,0px));
+        transition:transform .27s cubic-bezier(.22,.86,.28,1.18),color .16s;
+    }
+    a:is(:hover,:focus-visible) .link-label:before {
+        transform:scaleX(1); opacity:1;
+        transition:transform .27s var(--ease),opacity .12s ease-out;
+    }
+    .guide-links a:is(:hover,:focus-visible) > span,.shortcuts a:is(:hover,:focus-visible) small {
+        color:#425f52; transform:translateX(var(--shift));
+        transition:transform .26s .04s var(--ease),color .21s;
+    }
+    a:active .link-label {
+        transform:translate(var(--shift,0px),var(--press,-2px)); transition-duration:.08s;
+    }
+    @media (min-width:561px) {
+        :is(.guide-links,.issues,.shortcuts) a:before {
+            content:""; position:absolute; right:9px; top:calc(50% - 15px);
+            width:31px; height:31px; border-radius:50%; background:var(--green);
+            opacity:0; transform:scale(.32); transition:transform .16s var(--ease),opacity .14s;
+        }
+        .shortcuts a:before { right:calc(2.1cqw - 8px); top:calc(50% - 15.5px); }
+        :is(.guide-links,.issues,.shortcuts) a:after { transition:translate .16s var(--ease),color .1s; }
+        :is(.guide-links,.issues,.shortcuts) a:is(:hover,:focus-visible):before {
+            opacity:1; transform:scale(1);
+            transition:transform .26s .04s cubic-bezier(.22,.88,.3,1.28),opacity .12s .04s;
+        }
+        :is(.guide-links,.issues,.shortcuts) a:is(:hover,:focus-visible):after {
+            color:white; translate:2px;
+            transition:translate .25s .04s var(--ease),color .1s .08s;
+        }
+        :is(.guide-links,.issues,.shortcuts) a:active:before { transform:scale(.86); transition:transform .08s,opacity .08s; }
+        :is(.guide-links,.issues,.shortcuts) a:active:after { translate:4px; transition:translate .08s,color .08s; }
+    }
+    @media (max-width:560px) {
+        :is(.guide-links,.issues) a { --shift:2px; }
+        :is(.guide-links,.issues) .link-label:before { inset-inline:-.3em; }
+    }
+
+    /* Keep the active page rule on its own track below the hovering text. */
+    .bar a { --rise:-1px; --press:2px; }
+    .global a:not([aria-current]):hover:after { transform:scaleX(0); }
+    .mobile-links .link-label { line-height:1.4; }
+    .logo img,.github svg,.find svg,.find kbd,.menu svg {
+        transition:transform .24s var(--ease),color .2s;
+    }
+    .logo:is(:hover,:focus-visible) img { transform:translateY(-2px) rotate(-7deg); }
+    .logo:active img { transform:scale(.94); }
+    .github,.find { transition:background-color .2s,border-color .2s,color .2s,box-shadow .2s; }
+    .github:is(:hover,:focus-visible) svg { transform:translateY(-2px) rotate(8deg); }
+    .find:is(:hover,:focus-visible) { background-color:#f0faf3; box-shadow:0 0 0 3px #25aa6710; }
+    .find:is(:hover,:focus-visible) svg { color:var(--green); transform:scale(1.14) rotate(-9deg); }
+    .find:is(:hover,:focus-visible) kbd { color:var(--green); transform:translateY(-1px); }
+    .menu:is(:hover,:focus-visible) svg { color:var(--green); transform:scaleX(.85); }
+
+    .actions a:is(:hover,:focus-visible) { box-shadow:0 5px 16px #0e724919; }
+    .start { --shift:2px; --label-ink:white; }
+    .start .link-label { line-height:1.4; }
+    .start .link-label:before { background:#095b3a; }
+    .start:active svg { transform:translateX(6px) scale(.92); }
+    .download:is(:hover,:focus-visible) { background-color:#e8f8ee; }
+    .download path:first-child { transition:transform .24s var(--ease); }
+    .download:is(:hover,:focus-visible) path:first-child { transform:translateY(2.5px); }
+
+    /* The book, star and speech bubbles each move on their own hinges. */
+    .shortcuts a:is(:hover,:focus-visible) { background-color:#f9fffb; }
+    .pictogram,.pictogram :is(.bookmark,.spark,.question,.reply) {
+        transform-box:fill-box; transform-origin:center;
+        transition:transform .22s var(--ease);
+    }
+    .shortcuts a:is(:hover,:focus-visible) .pictogram {
+        transform:translateY(-2px) scale(1.05);
+        transition:transform .32s cubic-bezier(.22,.86,.28,1.25);
+    }
+    .shortcuts a:active .pictogram { transform:scale(.95); transition-duration:.09s; }
+    .shortcuts a:is(:hover,:focus-visible) .bookmark { transform:translateY(-6px) rotate(6deg); }
+    .shortcuts a:is(:hover,:focus-visible) .spark {
+        transform:translate(3px,-3px) rotate(135deg) scale(1.18); transition-duration:.43s;
+    }
+    .shortcuts a:is(:hover,:focus-visible) .question { transform:translate(-3px,-3px) rotate(-7deg); }
+    .shortcuts a:is(:hover,:focus-visible) .reply { transform:translate(4px,3px) rotate(6deg); transition-delay:.045s; }
+    @container (max-width:800px) {
+        .shortcuts a:before { display:none; }
+    }
+    @container (max-width:660px) {
+        .shortcuts a { --shift:0px; --rise:-1px; }
+        .shortcuts .link-label { margin:auto; }
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after { transition:none!important; }
+    .reading-motion { display:none; }
+}
