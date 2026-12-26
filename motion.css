@@ -81,6 +81,7 @@
     html:not(.navigated) :is(.manual-head .actions,.shortcuts a) { animation:dock-in .4s .06s var(--ease) backwards; }
     .shortcuts a:nth-child(2) { animation-delay:.12s; }
     .shortcuts a:nth-child(3) { animation-delay:.18s; }
+    .shortcuts a:nth-child(4) { animation-delay:.24s; }
     dialog[open]::backdrop { animation:fade-shade .28s ease-out; }
     dialog.leaving::backdrop { animation:hide-shade .2s ease-in forwards; }
     .preview[open] .preview-tools { animation:dock-in .25s .09s var(--ease) backwards; }
@@ -200,7 +201,7 @@
             width:31px; height:31px; border-radius:50%; background:var(--green);
             opacity:0; transform:scale(.32); transition:transform .16s var(--ease),opacity .14s;
         }
-        .shortcuts a:before { right:calc(2.1cqw - 8px); top:calc(50% - 15.5px); }
+        .shortcuts a:before { right:calc(1.55cqw - 8px); top:calc(50% - 15.5px); }
         :is(.guide-links,.issues,.shortcuts) a:after { transition:translate .16s var(--ease),color .1s; }
         :is(.guide-links,.issues,.shortcuts) a:is(:hover,:focus-visible):before {
             opacity:1; transform:scale(1);
@@ -245,7 +246,7 @@
 
     /* The book, star and speech bubbles each move on their own hinges. */
     .shortcuts a:is(:hover,:focus-visible) { background-color:#f9fffb; }
-    .pictogram,.pictogram :is(.bookmark,.spark,.question,.reply) {
+    .pictogram,.pictogram :is(.bookmark,.spark,.question,.reply,.log-sheet,.log-arrow) {
         transform-box:fill-box; transform-origin:center;
         transition:transform .22s var(--ease);
     }
@@ -260,10 +261,12 @@
     }
     .shortcuts a:is(:hover,:focus-visible) .question { transform:translate(-3px,-3px) rotate(-7deg); }
     .shortcuts a:is(:hover,:focus-visible) .reply { transform:translate(4px,3px) rotate(6deg); transition-delay:.045s; }
-    @container (max-width:800px) {
+    .shortcuts a:is(:hover,:focus-visible) .log-sheet { transform:translate(-1px,-10px) rotate(-5deg); }
+    .shortcuts a:is(:hover,:focus-visible) .log-arrow { transform:translate(2px,4px); transition-delay:.055s; }
+    @container (max-width:915px) {
         .shortcuts a:before { display:none; }
     }
-    @container (max-width:660px) {
+    @container (max-width:810px) {
         .shortcuts a { --shift:0px; --rise:-1px; }
         .shortcuts .link-label { margin:auto; }
     }

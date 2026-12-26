@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>导出日志与调试模式 · MaaPVZ</title>
+    <meta name="description" content="按电脑或 Android 手机导出 MaaPVZ 日志。了解何时开启调试模式、如何保存识别截图和提交问题反馈。">
+    <link rel="icon" type="image/png" href="../index_iamges/PVZAA.png">
+    <link rel="apple-touch-icon" href="../index_iamges/PVZAA.png">
+    <meta name="theme-color" content="#155d3f">
+    <link rel="stylesheet" href="../docs.css">
+    <link rel="stylesheet" href="../motion.css">
+    <link rel="stylesheet" href="logs.css">
+    <script defer src="../docs.js"></script>
+    <script defer src="logs.js"></script>
+    <script defer blocking="render" src="../navigation.js"></script>
+</head>
+<body id="top" data-page="常见问题/导出日志.html">
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="bar">
+        <div class="wrap bar-inner">
+            <a href="../index.html" class="logo"><img src="../index_iamges/PVZAA.png" width="40" height="40" alt="">MaaPVZ<span>用户文档</span></a>
+            <nav class="global" aria-label="网站导航"><a href="../index.html">用户手册</a><a href="../功能教学.html">功能教学</a><a href="../无尽/作业集使用教程.html">无尽挑战</a><a href="../常见问题/常见问题.html">常见问题</a><a href="导出日志.html" aria-current="page">导出日志</a><a href="../开发文档.html">开发文档</a></nav>
+            <div class="tools">
+                <button class="find" aria-label="搜索文档"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索功能或问题</span><kbd>Ctrl K</kbd></button>
+                <a class="github" aria-label="GitHub 项目" href="https://github.com/Maa-Assistant-PVZ-The-best/MAAPVZ"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.06c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.09-.71.38-1.2.7-1.47-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.2 1.13-2.97-.11-.28-.49-1.4.11-2.93 0 0 .93-.3 3.03 1.13a10.55 10.55 0 0 1 5.5 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.53.22 2.65.11 2.93.7.77 1.13 1.76 1.13 2.97 0 4.23-2.58 5.16-5.03 5.44.4.34.75 1 .75 2.03v3.02c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg><span>GitHub</span></a>
+                <button class="menu" aria-expanded="false" aria-controls="toc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>目录</span></button>
+            </div>
+        </div>
+    </header>
+    <div class="wrap layout">
+        <aside id="toc" class="toc">
+            <nav class="mobile-links" aria-label="主要页面"><a href="../index.html">用户手册</a><a href="../功能教学.html">功能教学</a><a href="../无尽/作业集使用教程.html">无尽挑战</a><a href="../常见问题/常见问题.html">常见问题</a><a href="导出日志.html" aria-current="page">导出日志</a><a href="../开发文档.html">开发文档</a><a href="https://github.com/Maa-Assistant-PVZ-The-best/MAAPVZ">GitHub ↗</a></nav>
+            <div class="toc-head">本页目录</div>
+            <nav class="chapters" aria-label="本页目录"><a href="#导出日志">导出日志</a><a href="#调试模式">调试模式</a><a href="#反馈问题">反馈问题</a></nav>
+            <nav class="related" aria-label="更多指南"><div class="toc-head">更多指南</div><a href="常见问题.html">按设备排查</a><a href="../index.html#日志清理">日志清理</a><a href="../功能教学.html">功能教学</a></nav>
+        </aside>
+        <main id="main">
+            <div class="crumb"><a href="../index.html">用户手册</a><span>/</span><a href="常见问题.html">常见问题</a><span>/</span>导出日志</div>
+            <article class="rp-doc">
+                <h1>导出日志与调试模式</h1>
+                <p class="intro">任务出错后，先记下时间，暂停<a href="../index.html#日志清理">日志清理</a>。已有的运行记录可以直接导出，无需重跑任务。</p>
+                <nav class="guide-links" aria-label="选择排查步骤">
+                    <a href="#导出日志"><strong>导出日志</strong><span>保存出错那次的运行记录</span></a>
+                    <a href="#调试模式"><strong>调试模式</strong><span>记录识别出错时的画面</span></a>
+                    <a href="#反馈问题"><strong>反馈问题</strong><span>复制反馈模板，附上日志包</span></a>
+                </nav>
+
+                <h2 id="导出日志">导出日志</h2>
+                <h3 id="电脑日志">电脑与模拟器</h3>
+                <div class="log-guide">
+                    <ol>
+                        <li>在「日志」面板点<strong>「导出日志」</strong>。图中 MFA 客户端的按钮是带箭头的文件夹图标。</li>
+                        <li>在「导出日志包」中勾选日志文件。需要附图时，选中对应的图片目录和出错时段。</li>
+                        <li>点「开始导出」，保存压缩包，确认能打开。</li>
+                    </ol>
+                    <div class="log-images">
+                        <figure>
+                            <img src="images/导出日志第一步.png" alt="MFA 客户端右下角日志面板中，红箭头指向导出日志图标" width="2559" height="1600" decoding="async">
+                            <figcaption>点击日志面板的文件夹图标</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="images/导出日志第二步.png" alt="导出日志包窗口，可勾选日志和图片，右下角为开始导出" width="1159" height="1128" decoding="async">
+                            <figcaption>点击「开始导出」</figcaption>
+                        </figure>
+                    </div>
+                </div>
+                <h3 id="安卓日志">Android 手机</h3>
+                <p>打开运行记录，按任务名称和时间找到出错的那一次。进入该条记录，选择<strong>「导出日志」</strong>并保存压缩包。</p>
+
+                <h2 id="调试模式">调试模式</h2>
+                <p>如果任务总在同一画面卡住、点错位置，或需要补充调试日志，可以临时开启调试模式，记录出错过程。</p>
+                <aside class="rp-callout rp-callout--warning"><strong>涉及存档覆盖、消耗钻石或发布关卡时，请勿重试。</strong>直接导出现有日志，说明出错前做了什么。</aside>
+                <div class="log-guide">
+                    <ol class="steps">
+                        <li><strong>打开调试模式</strong>
+                            <p>在客户端设置中查找「调试模式」。遇到画面识别问题时，可按需打开截图选项。图中的 MFA 客户端在「设置 → 运行设置」里提供「启用错误时保存截图」和「启用保存截图」。</p>
+                        </li>
+                        <li><strong>只运行出错的任务</strong>
+                            <p>确认操作可以安全重复后，按原来的设置再运行一次。异常出现时停止任务，记下时间和画面。</p>
+                        </li>
+                        <li><strong>导出这次的日志，关闭调试</strong>
+                            <p>按<a href="#导出日志">导出步骤</a>保存新日志和相关截图。关闭临时开启的调试与截图选项，避免持续占用存储空间。</p>
+                        </li>
+                    </ol>
+                    <figure>
+                        <img src="images/如何启用截图模式.png" alt="MFA 运行设置中的保存截图、错误时保存截图和显示节点命中截图开关" width="2559" height="1600" decoding="async">
+                        <figcaption>桌面端截图选项示例，具体位置随客户端版本而异</figcaption>
+                    </figure>
+                </div>
+
+                <h2 id="反馈问题">反馈问题</h2>
+                <p>先检查日志和截图，移除账号、联系方式等隐私信息。复制下方模板，填好后附上日志包，发到用户交流群 <strong>669689256</strong> 或提交到 <a href="https://github.com/Maa-Assistant-PVZ-The-best/MAAPVZ/issues" target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a>。</p>
+                <div class="feedback">
+                    <div class="feedback-bar">
+                        <strong>问题反馈模板</strong>
+                        <button type="button" hidden aria-live="polite">复制模板</button>
+                    </div>
+                    <pre id="反馈模板">客户端名称及版本：
+系统、手机型号或模拟器、分辨率：
+游戏渠道服：
+任务名称和选项：
+异常发生时间：
+操作步骤：
+预期结果：
+实际结果和停留画面：</pre>
+                </div>
+            </article>
+            <footer>
+                <div class="pager"><a href="常见问题.html">← 常见问题</a><a href="#top">回到顶部 ↑</a></div>
+                <div class="foot-info"><span>更新于 2026 年 12 月 26 日</span><a href="https://github.com/Maa-Assistant-PVZ-The-best/MAAPVZ/issues">反馈问题 ↗</a></div>
+            </footer>
+        </main>
+    </div>
+    <dialog class="search" aria-label="搜索文档">
+        <div class="search-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="输入关键字" placeholder="搜索功能、设置或问题" autocomplete="off"><button>关闭</button></div>
+        <div class="results" aria-live="polite"></div>
+    </dialog>
+    <dialog class="preview" aria-label="查看大图">
+        <div class="preview-tools"><button class="original" aria-pressed="false">查看原图</button><button class="dismiss">关闭大图 ×</button></div>
+        <div class="preview-area" tabindex="0" aria-label="图片预览"><img alt=""></div>
+    </dialog>
+</body>
+</html>

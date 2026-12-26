@@ -12,6 +12,7 @@
         "index.html": "用户手册",
         "功能教学.html": "功能教学",
         "常见问题/常见问题.html": "常见问题",
+        "常见问题/导出日志.html": "导出日志与调试模式",
         "无尽/作业集使用教程.html": "使用作业集",
         "无尽/作业集.html": "编辑作业集",
         "无尽/卡面收集教程.html": "卡面收集",
@@ -438,7 +439,11 @@
         关卡错位:"关卡进度不对 跳关 卡关",
         作业集未生效:"没生效 没有生效 没更新",
         后台保活:"闪退 中断 游戏重启",
-        最后手段:"提交日志 报错 反馈问题"
+        导出日志:"日志导出 日志包 运行记录 导出记录",
+        电脑日志:"桌面端导出日志 电脑导出日志",
+        安卓日志:"安卓导出日志 手机导出日志",
+        调试模式:"调试日志 截图模式 保存截图 debug",
+        反馈问题:"提交日志 报错 问题反馈 反馈模板"
     };
     const fold = s => s.toLowerCase().replace(/\s+/g,"");
     function addPage(path, doc) {
@@ -448,7 +453,7 @@
         for (const el of doc.children) {
             if (el.matches(headings)) {
                 item = {id:el.id, label:title(el), text:"", snippet:""};
-                if (path === "常见问题/常见问题.html") item.alias = symptoms[el.id];
+                if (path.startsWith("常见问题/")) item.alias = symptoms[el.id];
                 items.push(item);
             } else if (el.matches(".device-help")) {
                 // Index every device answer, including those outside the current selection.

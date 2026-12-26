@@ -2,6 +2,14 @@
 // questions, their original IDs, and log export stay available at every step.
 (() => {
     "use strict";
+    // Older issue reports and bookmarks point to the former section on this page.
+    function followLogGuide() {
+        if (location.hash !== "#" + encodeURIComponent("最后手段")) return false;
+        location.replace("导出日志.html");
+        return true;
+    }
+    if (followLogGuide()) return;
+    window.addEventListener("hashchange",followLogGuide);
     const panel = document.querySelector(".device-help");
     const bar = panel.querySelector(".device-bar");
     const steps = panel.querySelector(".device-steps");
@@ -10,6 +18,7 @@
     const options = panel.querySelector(".device-options");
     const library = panel.querySelector(".device-library");
     const answers = [...library.querySelectorAll("details[data-key]")];
+    const answerByKey = new Map(answers.map(answer => [answer.dataset.key, answer]));
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const systems = {win:"Windows", android:"安卓", mac:"macOS", ios:"iOS"};
     const emulators = {mumu:"MuMu 模拟器", ld:"雷电模拟器", other:"其他模拟器"};
@@ -66,7 +75,9 @@
     function recommend(device) {
         if (system === "ios") return ["ios"];
         if (system === "android") {
-            const general = ["service","background","channel"];
+            const shared = ["shizuku-pair","shizuku-restart","background","channel"];
+            if (device === "mi") return ["shizuku-adb","mi","service",...shared];
+            const general = ["service","shizuku-adb",...shared];
             return device === "other" ? general : [device,...general];
         }
         const general = ["connect","screen"];
@@ -107,6 +118,9 @@
         choices(first ? systems : second ? devices : null);
         options.classList.toggle("device-grid",second);
         library.hidden = first || second;
+        // A shared answer can lead the recommendations for a specific brand.
+        if (result) library.prepend(...keys.map(key => answerByKey.get(key)));
+        if (catalog) library.replaceChildren(...answers);
         for (const answer of answers) {
             const key = answer.dataset.key;
             answer.hidden = !catalog && !keys.includes(key);
