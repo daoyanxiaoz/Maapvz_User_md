@@ -76,7 +76,7 @@
         if (system === "ios") return ["ios"];
         if (system === "android") {
             const shared = ["shizuku-pair","shizuku-restart","background","channel"];
-            if (device === "mi") return ["shizuku-adb","mi","service",...shared];
+            if (device === "mi") return ["mi-adb","mi","mi-pair","service",...shared];
             const general = ["service","shizuku-adb",...shared];
             return device === "other" ? general : [device,...general];
         }
@@ -118,7 +118,7 @@
         choices(first ? systems : second ? devices : null);
         options.classList.toggle("device-grid",second);
         library.hidden = first || second;
-        // A shared answer can lead the recommendations for a specific brand.
+        // Keep the chosen device's own answers ahead of the shared ones.
         if (result) library.prepend(...keys.map(key => answerByKey.get(key)));
         if (catalog) library.replaceChildren(...answers);
         for (const answer of answers) {

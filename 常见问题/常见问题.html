@@ -73,10 +73,20 @@
                         <p>将模拟器设为平板横屏，分辨率选 1280 × 720 或 1920 × 1080，锁定旋转。把悬浮球、录制工具移到画面边缘，再重新运行刚才点偏的步骤。</p>
                         <p><a href="#悬浮窗遮挡">查看悬浮窗遮挡示例</a></p>
                     </details>
+                    <details id="Shizuku权限" data-key="mi-adb" data-for="安卓 · 小米 / Redmi">
+                        <summary>小米 / Redmi 提示「Shizuku: adb 权限受限」怎么办？</summary>
+                        <p>打开手机设置，搜索「开发者选项」，开启<strong class="setting-name">「USB 调试（安全设置）」</strong>。它和「USB 调试」是两个独立开关。使用无线调试时也要检查这一项。</p>
+                        <p>确认 Shizuku 正在运行，回到 MaaPVZ 首页，在「权限管理」中确认已授权，再点「重新加载服务」。</p>
+                        <p>找不到这个开关？请查看<a href="https://shizuku.rikka.app/zh-hans/guide/setup/#常见问题" target="_blank" rel="noopener noreferrer">Shizuku 官方常见问题 ↗</a>。</p>
+                    </details>
                     <details id="小米后台" data-key="mi" data-for="安卓 · 小米 / Redmi">
                         <summary>小米或 Redmi 切到后台后，任务没反应了？</summary>
                         <p>先确认使用的是后台模式。以小米 15 为例，在「设置 → 电池」里找到 MaaPVZ，检查省电策略。若有「无限制」，可临时选择后重试。若无改善，恢复原设置，检查本机服务是否断开。</p>
                         <p><a href="https://www.mi.com/sg/support/faq/details/KA-538010/" target="_blank" rel="noopener noreferrer">小米后台限制说明 ↗</a></p>
+                    </details>
+                    <details id="小米Shizuku配对" data-key="mi-pair" data-for="安卓 · 小米 / Redmi · MIUI">
+                        <summary>小米 MIUI 上，Shizuku 一点「输入配对码」就失败？</summary>
+                        <p>打开「设置 → 通知管理 → 通知显示设置」，将通知样式改为「原生样式」，再通过 Shizuku 通知输入配对码。</p>
                     </details>
                     <details id="vivo后台" data-key="vivo" data-for="安卓 · vivo / iQOO">
                         <summary>vivo 或 iQOO 后台运行一段时间就中断？</summary>
@@ -104,17 +114,15 @@
                         <p><strong>不熟悉 Root 操作的用户请勿尝试，建议使用 Shizuku。</strong>因 Root 引发的故障及衍生问题，MaaPVZ 项目组概不负责。</p>
                         <p><a href="../index.html#安卓端">查看安卓安装与授权步骤</a></p>
                     </details>
-                    <details id="Shizuku权限" data-key="shizuku-adb" data-for="安卓 · 所有品牌">
+                    <details id="Shizuku权限排查" data-key="shizuku-adb" data-for="安卓 · 所有品牌">
                         <summary>Shizuku: adb 权限受限</summary>
-                        <p><strong>小米 / Redmi</strong>　打开手机设置，搜索「开发者选项」，开启<strong class="setting-name">「USB 调试（安全设置）」</strong>。它和「USB 调试」是两个独立开关。使用无线调试时也要检查这一项。</p>
+                        <p>手机系统可能限制了 adb 权限。请在<a href="https://shizuku.rikka.app/zh-hans/guide/setup/#常见问题" target="_blank" rel="noopener noreferrer">Shizuku 官方常见问题 ↗</a>中找到「adb 权限受限」，按自己的系统和机型检查设置。</p>
                         <p>确认 Shizuku 正在运行，再回到 MaaPVZ 首页。若尚未授权，在「权限管理 → Shizuku」点「请求权限」并允许。最后点「重新加载服务」，确认服务已连接。</p>
-                        <p>使用其他品牌或找不到这个开关？请按机型查看<a href="https://shizuku.rikka.app/zh-hans/guide/setup/#常见问题" target="_blank" rel="noopener noreferrer">Shizuku 官方常见问题 ↗</a>。</p>
                     </details>
                     <details id="Shizuku配对" data-key="shizuku-pair" data-for="安卓 · 所有品牌">
                         <summary>Shizuku 一直显示「正在搜索配对服务」怎么办？</summary>
                         <p>在 Android 11 及以上版本使用无线调试时，请允许 Shizuku 在后台运行并访问本地网络，确保切到系统设置后它仍能搜索配对服务。</p>
                         <p>在 Shizuku 中点「配对」，再到「开发者选项 → 无线调试」点「使用配对码配对设备」。在 Shizuku 通知里输入配对码，配对成功后回到 Shizuku 点「启动」。</p>
-                        <p>如果小米 MIUI 一点「输入配对码」就提示失败，可在「设置 → 通知管理 → 通知显示设置」里将通知样式改为「原生样式」后重试。</p>
                     </details>
                     <details id="Shizuku重启" data-key="shizuku-restart" data-for="安卓 · 所有品牌">
                         <summary>手机重启后，为什么 MaaPVZ 又连不上 Shizuku 了？</summary>
@@ -127,7 +135,7 @@
                     </details>
                     <details id="安卓渠道" data-key="channel" data-for="安卓 · 所有品牌">
                         <summary>手机品牌和游戏渠道服要选一样的吗？</summary>
-                        <p>按实际安装的游戏版本选择渠道服。例如，小米手机上安装的是官服，就选官服。先核对登录页标识和存档，再开始任务。手机端请关闭「关闭广告」和「关闭悬浮窗」。</p>
+                        <p>按实际安装的游戏版本选择渠道服。安装的是官服就选官服，与手机品牌无关。先核对登录页标识和存档，再开始任务。手机端请关闭「关闭广告」和「关闭悬浮窗」。</p>
                         <p><a href="#资源预设配置">打开了错误的游戏或存档怎么办？</a></p>
                     </details>
                     <details id="iOS适配" data-key="ios" data-for="iOS">
@@ -153,7 +161,7 @@
             <h3 id="设备连接">找不到设备，或点开始没有反应</h3>
             <ul>
                 <li><strong>电脑连接模拟器</strong>　确认模拟器已启动，ADB 已开启。多开时核对实例和端口，重新连接后单独运行「开始登录」。</li>
-                <li><strong>Android 手机</strong>　检查 Shizuku 或 Root 授权，等待服务连接。若弹出<a href="#Shizuku权限">「Shizuku: adb 权限受限」</a>，请按手机品牌排查。切到后台运行后若任务中断，检查系统是否限制应用后台活动。
+                <li><strong>Android 手机</strong>　检查 Shizuku 或 Root 授权，等待服务连接。若弹出<a href="#Shizuku权限排查">「Shizuku: adb 权限受限」</a>，请按手机品牌排查。切到后台运行后若任务中断，检查系统是否限制应用后台活动。
                     <p><strong>不熟悉 Root 操作的用户请勿尝试，建议使用 Shizuku。</strong>因 Root 引发的故障及衍生问题，MaaPVZ 项目组概不负责。</p>
                 </li>
                 <li><strong>能连接但点击位置不准</strong>　改为平板横屏 1280 × 720 或 1920 × 1080，锁定旋转并移开悬浮窗，再试一次。</li>
