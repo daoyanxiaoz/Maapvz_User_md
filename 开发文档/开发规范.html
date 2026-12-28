@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>开发规范 · MaaPVZ</title>
-    <meta name="description" content="MaaPVZ 二次开发规范：Pipeline 命名规范与 Custom 使用方式">
+    <meta name="description" content="MaaPVZ 开发规范、定位编辑器教程、Pipeline 命名与 Custom 使用方式">
     <link rel="icon" type="image/png" href="../index_iamges/PVZAA.png">
     <link rel="apple-touch-icon" href="../index_iamges/PVZAA.png">
     <meta name="theme-color" content="#155d3f">
@@ -30,7 +30,7 @@
         <aside id="toc" class="toc">
             <nav class="mobile-links" aria-label="主要页面"><a href="../index.html">用户手册</a><a href="../功能教学.html">功能教学</a><a href="../无尽/作业集使用教程.html">无尽挑战</a><a href="../常见问题/常见问题.html">常见问题</a><a href="../常见问题/导出日志.html">导出日志</a><a href="../开发文档.html" aria-current="page">开发文档</a><a href="https://github.com/Maa-Assistant-PVZ-The-best/MAAPVZ">GitHub ↗</a></nav>
             <div class="toc-head">本页目录</div>
-            <nav class="chapters" aria-label="本页目录"><a href="#pipeline命名">一、Pipeline 命名规范</a><a href="#文件位置">二、文件位置规范</a><a href="#custom使用">三、Custom 使用方式</a><a href="#提交约定">四、提交约定</a><a href="#刻意不写">附：刻意不写的内容</a></nav>
+            <nav class="chapters" aria-label="本页目录"><a href="#pipeline命名">一、Pipeline 命名规范</a><a href="#文件位置">二、文件位置规范</a><a href="#custom使用">三、Custom 使用方式</a><a href="#定位编辑器">3.3 定位编辑器</a><a href="#提交约定">四、提交约定</a><a href="#刻意不写">附：刻意不写的内容</a></nav>
             <nav class="related" aria-label="更多指南"><div class="toc-head">更多指南</div><a href="开发文档.html">开发指南</a><a href="../无尽/作业集.html">编辑作业集</a><a href="../开发文档.html">开发文档</a><a href="../index.html">用户手册</a></nav>
         </aside>
         <main id="main">
@@ -254,15 +254,15 @@
                 <ul>
                     <li><strong><code>BatchSwipe</code>（组合动作）</strong>：适配局内操作用的——种植物、喂豆什么的都用在这里面。</li>
                     <li><strong><code>SelectPlants</code>（选取植物）</strong>：字面意思；同时也支持编队选择，以及无尽局外选卡（不常用）。</li>
-                    <li><strong><code>run_and_back</code>（跑完就回来）</strong>：从指定节点起跑一段子链，跑完回本节点继续走它的 <code>next</code>。</li>
+                    <li><strong><code>run_and_back</code>（跑完就回来）</strong>：从指定节点运行子流程，返回后继续识别本节点的 <code>next</code>。要复用日常、竞技等菜单入口，可用<a href="#定位编辑器">定位编辑器生成导航</a>。</li>
                 </ul>
                 <p><strong><code>run_and_back</code> 用法示例</strong>（文件在 <code>agent/actions/run_and_back.py</code>，注册走 <code>actions/__init__.py</code>）：</p>
                 <pre><code>"某节点": {
     "action": "Custom",
     "custom_action": "run_and_back",
     "custom_action_param": {
-        "run": "起始节点",        // 必填：从这里起跑子链
-        "back": "结束节点",       // 可选：执行完它就结束本 action（子跑期间它的 next 临时清空）
+        "run": "起始节点",        // 子流程的起始节点，严格模式下必填
+        "back": "结束节点",       // 可选，抵达时停止，不执行该节点的原动作
         "pipe_over": {            // 可选：整个 pipe 片段，按同名节点覆盖其内部字段
             "某节点": {"next": [...], "recognition": {...}}
         }
@@ -271,10 +271,10 @@
 }</code></pre>
                 <ul>
                     <li>底层就是 <code>context.run_task(run, pipeline_override)</code> 同步子跑；子链结束后回本节点，流程继续走它的 <code>next</code>；</li>
-                    <li><code>back</code> 的 <code>next</code> 清空优先级最高——<code>pipe_over</code> 里若给 back 设了 next 会被接管并记日志；</li>
+                    <li>指定 <code>back</code> 后，子流程会临时把它改成无动作、无后继的停止节点。需要实际点击的最后一步不要填进 <code>back</code>。</li>
                     <li><strong>pipe_over 与 back 的断链都只在子跑期间生效</strong>（run_task 的覆盖是一次性的，跑完自动还原——不会撞上快照铁律）；</li>
                     <li><code>back</code> 不在链上时检测不了，子链会跑到自然结束；</li>
-                    <li>缺 <code>run</code> 直接 return False + 日志；日志前缀 <code>[run_and_back]</code> 走 stderr；</li>
+                    <li>默认模式下，缺少 <code>run</code> 会跳过子流程，返回详情也不保证子流程成功。指定 <code>"strict": true</code> 后，缺少入口、无法隔离上下文或子流程失败都会让动作返回失败。</li>
                     <li>回弹语义 = <strong>回本节点的 next 继续</strong>，不是重跑本节点；想循环就把本节点 next 指回自己。</li>
                 </ul>
 
@@ -286,6 +286,52 @@
                     <li><code>ClickAndCount</code>、<code>ResetPlantCount</code>、<code>ResetCounts</code>、<code>TakeCountScreenshot</code> —— 定向测序列已关停，随旧件一起删（pipe 集中地 <code>mini_tools/custom_Detection_Order.json</code> 一并删）。</li>
                 </ul>
                 <p>这些在 agent 代码与对应 pipe 文件头都加了 <code>⚠️ 待删</code> 横幅注释（带 <code>〔退役清单 2026-10-25〕</code> 尾标），全库 grep <code>待删</code> 即可列出全部待删件，删除时逐个销号。</p>
+
+                <h3 id="定位编辑器" data-toc="3.3 定位编辑器">3.3 用定位编辑器生成任务导航</h3>
+                <p>定位编辑器是项目里的导航生成器。它会扫描已有的定位和公共动作，生成一个 <code>run_and_back</code> 节点。你可以预览、复制代码，编辑器不会写入任务文件，也不会操作游戏。</p>
+                <h4>打开编辑器</h4>
+                <p>在含有编辑器的 MaaPVZ 源码目录中，双击 <code>game_assist_tools/定位编辑器.bat</code>。如果提示找不到 <code>.venv</code>，请先按<a href="开发文档.html#安装依赖">开发环境说明</a>在项目根目录创建虚拟环境。打开后，右侧会显示庆典礼包的导航代码。点「查看开发规范」可随时回到本节。</p>
+                <h4>用庆典礼包练习一次</h4>
+                <p>目标是从主界面打开「日常」，进入「活动合集」，然后交给任务点击庆典礼包。点「新建导航」，按下面的顺序填写。想对照结果时，点「载入示例」可以恢复示例配置。</p>
+                <ol>
+                    <li><strong>填写任务名称。</strong>输入 <code>庆典礼包</code>，编辑器会补上 <code>导航_</code> 前缀。</li>
+                    <li><strong>确认起点定位。</strong>保留默认的 <code>定位_在主界面</code>。如果要换起点，先在下方移除默认项，再搜索并双击需要的定位。选了多个起点时，任意一个命中都会执行同一组动作。</li>
+                    <li><strong>按顺序添加导航动作。</strong>在「导航动作」中搜索「日常」，双击 <code>导航_点击日常</code>。再搜索「活动合集」，双击 <code>导航_活动合集</code>。下方列表显示执行顺序。选错时点「撤回」移除最后一项，或选中某一项后点「移除」。</li>
+                    <li><strong>选择任务后继。</strong>切换到「任务后继」，搜索并双击 <code>庆典礼包_点击入口</code>。这个节点在导航结束后才执行。多个后继按顺序尝试识别，命中其中一个就走对应分支。新节点还没写好时，输入完整名称并点「用输入文字作后继」，运行前要补上它的定义。</li>
+                    <li><strong>核对等待方式。</strong>「等待通讯」选自动时，优先使用 <code>庆典礼包_等待通讯</code>，没有任务专用节点时使用 <code>定位_全局_等待通讯</code>。示例不勾选「严格模式」。如果进入页面失败后必须停止，请勾选它，并让后继节点识别目标页面。</li>
+                </ol>
+                <h4>核对预览并接入任务</h4>
+                <p>预览中的 <code>run</code> 指向第一步。<code>pipe_over</code> 只在这次导航中把「日常」接到「活动合集」。识别到通讯遮罩时，<code>[JumpBack]</code> 会先等待遮罩消失，再回到当前步骤继续识别。最外层的 <code>next</code> 才是任务接手的位置。</p>
+                <pre><code>{
+    "导航_庆典礼包": {
+        "recognition": "Or",
+        "any_of": ["定位_在主界面"],
+        "action": "Custom",
+        "custom_action": "run_and_back",
+        "custom_action_param": {
+            "run": "导航_点击日常",
+            "pipe_over": {
+                "导航_点击日常": {
+                    "next": ["[JumpBack]庆典礼包_等待通讯", "导航_活动合集"]
+                }
+            }
+        },
+        "next": ["[JumpBack]庆典礼包_等待通讯", "庆典礼包_点击入口"]
+    }
+}</code></pre>
+                <ul>
+                    <li><strong>已有任务文件</strong>用「复制片段」。粘贴到最外层对象内，与其他节点并列，节点之间用逗号分隔。已有同名导航时替换原定义。项目的 <code>assets/resource/pipeline/activity/celebration_gift.json</code> 已有这个示例，练习时对照即可。</li>
+                    <li><strong>新建文件</strong>用「复制完整 JSON」。把文件放在 <code>assets/resource/pipeline/</code> 下对应的任务目录中。在前置检查的 <code>next</code> 中引用生成的节点名，保留已有的页面直达和弹窗处理分支。</li>
+                </ul>
+                <div class="rp-callout rp-callout--tip">
+                    <div class="rp-callout__title">找不到刚写的节点？</div>
+                    <div class="rp-callout__content">
+                        <p>保存文件后点「重新扫描」。起点可放在 <code>pipeline/pos/</code> 下，需要有实际识别条件，始终命中的 <code>DirectHit</code> 不会列出。公共点击或滑动放在 <code>pipeline/general_action/go_to_where/</code> 下，保留 <code>"next": []</code>，让调用方决定下一步。</p>
+                    </div>
+                </div>
+                <p>保存后在项目根目录运行以下检查，再到游戏里验证能否从起点进入目标页面，并在通讯结束后执行预期的后继动作。</p>
+                <pre><code>.\.venv\Scripts\python.exe -X utf8 agent\jobset\check_graph.py
+.\.venv\Scripts\python.exe -X utf8 check_resource.py assets\resource</code></pre>
 
                 <!-- ==========================================================
                 第四部分：提交约定
@@ -308,7 +354,7 @@
             </article>
             <footer>
                 <div class="pager"><a href="../无尽/作业集.html">← 编辑作业集</a><a href="../index.html">用户手册 →</a></div>
-                <div class="foot-info"><span>v2.0 · 更新于 2026 年 10 月 25 日</span><a href="https://github.com/Maa-Assistant-PVZ-The-best/MAAPVZ/issues">反馈问题 ↗</a></div>
+                <div class="foot-info"><span>v2.0 · 更新于 2026 年 12 月 28 日</span><a href="https://github.com/Maa-Assistant-PVZ-The-best/MAAPVZ/issues">反馈问题 ↗</a></div>
             </footer>
         </main>
     </div>

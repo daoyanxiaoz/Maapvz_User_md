@@ -174,9 +174,9 @@ cd MAAPVZ</code></pre>
                 <h3 id="安装依赖">2.5 安装 Python 依赖</h3>
                 <p>项目使用<strong>朴素的 pip</strong> 管理依赖（依赖列表见 <code>requirements.txt</code>：maafw、flask、numpy 等），先创建虚拟环境再安装：</p>
                 <pre><code># 创建虚拟环境
-python -m venv venv
+python -m venv .venv
 # 激活虚拟环境（Windows PowerShell）
-.\venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 # 安装依赖
 pip install -r requirements.txt</code></pre>
                 <div class="rp-callout rp-callout--warning">
@@ -400,13 +400,13 @@ pip install -r requirements.txt</code></pre>
                 </div>
 
                 <h3 id="跑完就回来" data-toc="run_and_back">run_and_back —— 起跑一段子链，跑完回本节点</h3>
-                <p>接线 = 一个 Custom 节点（文件在 <code>agent/actions/run_and_back.py</code>，注册走 <code>actions/__init__.py</code>）：</p>
+                <p>要从主界面进入任务页面，可先用<a href="开发规范.html#定位编辑器">定位编辑器生成导航</a>。手写子流程时，请参考 <code>agent/actions/run_and_back.py</code> 中的参数定义。</p>
                 <pre><code>"某节点": {
     "action": "Custom",
     "custom_action": "run_and_back",
     "custom_action_param": {
-        "run": "起始节点",        // 必填：从这里起跑子链
-        "back": "结束节点",       // 可选：执行完它就结束本 action（子跑期间它的 next 临时清空）
+        "run": "起始节点",        // 子流程的起始节点，严格模式下必填
+        "back": "结束节点",       // 可选，抵达时停止，不执行该节点的原动作
         "pipe_over": {            // 可选：整个 pipe 片段，按同名节点覆盖其内部字段
             "某节点": {"next": [...], "recognition": {...}}
         }
@@ -415,16 +415,16 @@ pip install -r requirements.txt</code></pre>
 }</code></pre>
                 <ul>
                     <li>底层就是 <code>context.run_task(run, pipeline_override)</code> 同步子跑；子链结束后回本节点，流程继续走它的 <code>next</code>；</li>
-                    <li><code>back</code> 的 <code>next</code> 清空优先级最高——<code>pipe_over</code> 里若给 back 设了 next 会被接管并记日志；</li>
+                    <li>指定 <code>back</code> 后，子流程会临时把它改成无动作、无后继的停止节点。需要实际点击的最后一步不要填进 <code>back</code>。</li>
                     <li><strong>pipe_over 与 back 的断链都只在子跑期间生效</strong>（run_task 的覆盖是一次性的，跑完自动还原——不会撞上快照铁律）；</li>
                     <li><code>back</code> 不在链上时检测不了，子链会跑到自然结束；</li>
-                    <li>缺 <code>run</code> 直接 return False + 日志；日志前缀 <code>[run_and_back]</code> 走 stderr；</li>
+                    <li>默认模式下，缺少 <code>run</code> 会跳过子流程，返回详情也不保证子流程成功。指定 <code>"strict": true</code> 后，缺少入口、无法隔离上下文或子流程失败都会让动作返回失败。</li>
                     <li>回弹语义 = <strong>回本节点的 next 继续</strong>，不是重跑本节点；想循环就把本节点 next 指回自己。</li>
                 </ul>
             </article>
             <footer>
                 <div class="pager"><a href="开发规范.html">← 开发规范</a><a href="../开发文档.html">开发文档 →</a></div>
-                <div class="foot-info"><span>v1.0 · 更新于 2026 年 10 月 26 日</span><a href="https://github.com/Maa-Assistant-PVZ-The-best/MAAPVZ/issues">反馈问题 ↗</a></div>
+                <div class="foot-info"><span>v1.0 · 更新于 2026 年 12 月 28 日</span><a href="https://github.com/Maa-Assistant-PVZ-The-best/MAAPVZ/issues">反馈问题 ↗</a></div>
             </footer>
         </main>
     </div>
